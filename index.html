@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Little World ୨୧</title>
+<meta name="claude:search" content="A pastel Arabic and English daily world: a sky that changes with the time, a task list that grows a flower garden, a pet cat or duck, a diary and little notes to yourself.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f8;--card:#fff;--ink:#4d3152;--acc:#d9669b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root[data-mode=dark]{--bg:#221a33;--card:#33274a;--ink:#f6e9f6;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Baloo Bhaijaan 2',sans-serif}
+main{max-width:640px;margin:auto;padding:12px}
+#sky{position:relative;overflow:hidden;border-radius:999px 999px 28px 28px;min-height:250px;text-align:center;padding:48px 12px 12px;color:#4d3152}
+#sky h1{margin:0;font-size:1.6rem}
+.deco{position:absolute;font-size:1.7rem;animation:f 6s ease-in-out infinite alternate}
+@keyframes f{to{transform:translate(14px,-12px)}}
+.still *{animation:none!important}
+section{background:var(--card);border-radius:24px;padding:14px;margin-top:12px}
+h2{margin:0 0 8px;font-size:1.15rem}
+button,input,select{font:inherit;border-radius:99px;border:2px solid var(--acc);padding:4px 12px;background:var(--card);color:var(--ink);max-width:100%}
+button{cursor:pointer}button.on{background:var(--acc);color:#fff}
+nav,.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}nav{justify-content:center}
+#pet{font-size:4.5rem;background:none;border:0;position:relative;line-height:1.2}
+#acc{position:absolute;top:-8px;right:0;font-size:2rem}
+li{display:flex;gap:8px;align-items:center;margin:6px 0}li span{flex:1;overflow-wrap:anywhere}ul{padding:0;margin:8px 0}
+progress{width:100%;accent-color:var(--acc)}
+#garden{min-height:90px;font-size:2rem;text-align:center;border-bottom:12px solid #9ccc8f;border-radius:16px}
+.glow{box-shadow:0 0 24px #ffd36b}
+</style><link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet"><style>
+body{background:radial-gradient(circle,#d9669b22 2px,transparent 3px) 0 0/28px 28px,var(--bg);min-height:100vh}
+h1,h2{font-family:Lalezar,'Baloo Bhaijaan 2',cursive;font-weight:400;letter-spacing:0}
+section{border:2px dashed #d9669b66;outline:6px solid var(--card);margin:20px 6px;box-shadow:0 12px 30px #8d4a7a22}
+button{transition:transform .15s;box-shadow:0 3px 0 #d9669b66}button:active{transform:translateY(3px);box-shadow:none}
+nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);padding:10px;border-radius:30px;box-shadow:0 6px 24px #6b3a6b33;z-index:5}
+#sky{padding:0;height:470px;border-radius:200px 200px 32px 32px;border:8px solid var(--card);box-shadow:0 0 0 2px var(--acc),0 18px 40px #6b3a6b44}
+#sky>svg{position:absolute;inset:0;width:100%;height:100%}
+#top{position:relative;padding:34px 16px}#top h1{font-size:2rem;line-height:1.4}#clock{font:2.2rem Lalezar,cursive}
+#sky #pet{position:absolute;left:50%;bottom:30px;width:170px;margin-left:-85px;padding:0;box-shadow:none;animation:br 3s ease-in-out infinite}
+#pet svg{display:block;width:100%}#sky #acc{position:absolute;right:auto;left:50%;transform:translateX(-50%);font-size:2.6rem}
+@keyframes br{50%{transform:scale(1.03,.97)}}
+.eye{animation:bl 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes bl{94%{transform:scaleY(.1)}}
+.cl{animation:f 9s ease-in-out infinite alternate}.tw{animation:tw 2s infinite alternate}@keyframes tw{to{opacity:.2}}
+#mood{position:absolute;bottom:6px;left:12px;right:12px;background:#fffd;color:#4d3152;border-radius:20px;padding:0 10px;font-size:.85rem}
+.heart{position:fixed;pointer-events:none;color:var(--acc);font-size:1.4rem;animation:up .9s forwards;z-index:9}@keyframes up{to{transform:translateY(-60px) scale(1.6);opacity:0}}
+</style></head><body><main id="app"></main>
+<script>
+const L={ar:{home:'الرئيسية',tasks:'مهامي',garden:'الحديقة',msg:'الرسائل',set:'التخصيص',g:['صباح الورد','نهارك مشرق','مساء الفيونكات','ليلة هادئة وأحلام حلوة'],p:['الصباح','الظهر','المساء','الليل'],now:'الآن',try:'جرّب الأشكال',add:'أضيفي',new:'مهمة جديدة',big:'مهمة كبيرة (شجرة)',done:'أنجزتِ',empty:'لا توجد مهام بعد. أضيفي أول مهمة لتزرعي وردة.',ours:'',feed:'أطعميه',play:'العبي معه',happy:'السعادة',write:'اكتبي كلمة لنفسك',send:'أرسلي',cheer:'أحتاج تشجيعًا',ch:['أنتِ تقدرين، خطوة صغيرة تكفي ♡','فخورة بكل محاولة منك 🌷','ارتاحي قليلًا ثم أكملي ☁️'],names:'اسمك ولونك',pet:'اسم الحيوان',dark:'الوضع الداكن',motion:'إيقاف الحركة',full:'تعذّر الحفظ في هذا المتصفح'},
+en:{home:'Home',tasks:'Tasks',garden:'Garden',msg:'Messages',set:'Customize',g:['Good morning, blossom','Have a bright day','A ribbon-soft evening','Sleep sweetly'],p:['Morning','Noon','Evening','Night'],now:'Now',try:'Try the skies',add:'Add',new:'New task',big:'Big task (tree)',done:'Done',empty:'No tasks yet. Add one to plant a rose.',ours:'',feed:'Feed',play:'Play',happy:'Happiness',write:'Write yourself a sweet note',send:'Send',cheer:'I need a cheer',ch:['One small step is enough ♡','Proud of every try 🌷','Rest a little, then go on ☁️'],names:'Your name and color',pet:'Pet name',dark:'Dark mode',motion:'Stop motion',full:'This browser could not save'}};
+const skies=[['#bfe3ff,#ffd6e7','☁️','🌷','🦋','🐥'],['#8fd3ff,#e9f8ff','🌻','🐝','🎈','☀️'],['#c9a7eb,#ffc2a8','🌸','🎀','🎀','🌇'],['#3b3670,#8a78b8','🌙','✨','⭐','☁️']];
+const today=()=>new Date().toLocaleDateString('en-CA');
+let S={lang:'ar',u:0,n:['أنا'],c:['#d9669b','#8d6fd1'],tasks:[],notes:[],pet:'🐱',pn:'لولو',acc:'🎀',hap:60,pd:today(),dark:false,still:false},page='home',prev=null,cheer='';
+try{Object.assign(S,JSON.parse(localStorage.getItem('olw')||'{}'))}catch(e){}
+if(S.pd!==today()){S.hap=Math.max(30,S.hap-15);S.pd=today()}
+let err=false;
+function save(){try{localStorage.setItem('olw',JSON.stringify(S))}catch(e){err=true}sync()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const period=()=>{const h=new Date().getHours();return h>=5&&h<12?0:h>=12&&h<17?1:h>=17&&h<20?2:3};
+const btn=(t,a,on)=>`<button class="${on?'on':''}" data-a="${a}">${t}</button>`;
+function draw(){
+S.u=0;S.n=[S.n[0]];S.tasks.forEach(t=>t.u=0);S.notes.forEach(n=>n.u=0);const T=L[S.lang],d=document.documentElement;
+d.lang=S.lang;d.dir=S.lang==='ar'?'rtl':'ltr';d.dataset.mode=S.dark?'dark':'';d.style.setProperty('--acc',S.c[S.u]);
+document.body.className=S.still||matchMedia('(prefers-reduced-motion:reduce)').matches?'still':'';
+const mine=S.tasks.filter(t=>t.u===S.u&&t.d===today()),done=mine.filter(t=>t.done).length;
+const who='';
+let h='';
+if(page==='home'){const p=prev??period(),s=skies[p];
+h=`<div id="sky" style="background:linear-gradient(${s[0]});${p===3?'color:#fff':''}">
+${s.slice(1).map((e,i)=>`<span class="deco" style="${i%2?'right':'left'}:${8+i*4}%;top:${i<2?22:65}%;animation-delay:-${i}s">${e}</span>`).join('')}
+<h1>${T.g[p]}</h1><div>${S.n.map(esc).join(' ♡ ')}</div>
+<div>${new Date().toLocaleDateString(S.lang==='ar'?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long'})}</div><div id="clock"></div>
+<button id="pet">${S.pet}<span id="acc">${S.acc}</span></button><div>${esc(S.pn)}: ${T.happy} ${S.hap}% ${S.hap>70?'🥰':S.hap>40?'🙂':'😴'}</div></div>
+<div class="row">${btn(T.feed+' 🍓','pet:8')}${btn(T.play+' 🧶','pet:12')}</div>
+<div class="row">${T.try}: ${T.p.map((x,i)=>btn(x,'sky:'+i,prev===i)).join('')}${btn(T.now,'sky:',prev===null)}</div>`}
+if(page==='tasks')h=`<section><h2>${T.tasks}</h2>${who}<form class="row" data-f="task"><input name="v" required placeholder="${T.new}"><input name="time" type="time"><label><input type="checkbox" name="big"> ${T.big}</label><button>${T.add}</button></form>
+<p>${T.done} ${done}/${mine.length}</p><progress value="${done}" max="${mine.length||1}"></progress>
+<ul>${mine.map(t=>`<li><input type="checkbox" data-t="${t.id}" ${t.done?'checked':''}><span>${esc(t.v)} ${t.time} ${t.big?'🌳':''}</span>${btn('✕','del:'+t.id)}</li>`).join('')||T.empty}</ul></section>`;
+if(page==='garden'){const g=(title,f)=>{const all=S.tasks.filter(t=>f(t)&&t.d===today()),ok=all.filter(t=>t.done);return `<section><h2>${title}</h2><div id="garden" class="${all.length&&ok.length===all.length?'glow':''}">${ok.map(flower).join('')}${ok.length?' 🦋':''}</div></section>`};
+h=g(T.garden,()=>true)}
+if(page==='msg')h=`<section><h2>${T.msg}</h2>${who}<form class="row" data-f="note"><input name="v" required placeholder="${T.write}"><button>${T.send} 💌</button></form><ul>${S.notes.slice(-20).reverse().map(m=>`<li><span><b style="color:${S.c[m.u]}">${esc(S.n[m.u])}</b>: ${esc(m.v)}</span></li>`).join('')}</ul>${btn(T.cheer,'cheer')}<p>${cheer}</p></section>`;
+if(page==='set')h=`<section><h2>${T.set}</h2><div class="row">${btn('العربية','lang:ar',S.lang==='ar')}${btn('English','lang:en',S.lang==='en')}</div><p>${T.names}</p>${[0].map(i=>`<div class="row"><input data-k="n.${i}" value="${esc(S.n[i])}"><input type="color" data-k="c.${i}" value="${S.c[i]}"></div>`).join('')}
+<p>${T.pet}</p><input data-k="pn" value="${esc(S.pn)}"> <input type="color" data-k="col" value="${S.col||'#fff6ec'}"><div class="row">${['🐱','🦆'].map(x=>btn(x,'pt:'+x,S.pet===x)).join('')}</div><div class="row">${['🎀','🎩','👓','🔔','🌹','🧣'].map(x=>btn(x,'ac:'+x,S.acc===x)).join('')}</div>
+<div class="row">${btn(T.dark,'dark',S.dark)}${btn(T.motion,'still',S.still)}</div></section>`;
+app.innerHTML=(err?`<p>${T.full}</p>`:'')+h+`<nav>${['home','tasks','garden','mem','msg','set'].map(k=>btn(T[k],'go:'+k,page===k)).join('')}</nav>`;
+if(page==='home')scene();extra();
+if(false)app.querySelector('nav').insertAdjacentHTML('beforebegin',`<p style="text-align:center">${ready?tr('متصلتان ♡ التغييرات تتزامن','Connected ♡ changes sync'):tr('محفوظ على هذا الجهاز فقط','Saved on this device only')}<br><small>${tr('أنتِ الآن: ','You are: ')}${esc(S.n[S.u])}</small></p><div class="row" style="justify-content:center">${S.n.map((n,i)=>btn(tr('أنا ','I am ')+esc(n),'u:'+i,S.u===i)).join('')}</div>`);tick()}
+function flower(t){const c=['#ff6f9f','#b58cff','#ffb03a'][t.id%3];return t.big?`<svg width="52" height="66" viewBox="-26 -60 52 66"><path d="M-4 4V-24h8V4z" fill="#9a6b55"/><g fill="#6fbf8a"><circle cy="-38" r="19"/><circle cx="-12" cy="-27" r="12"/><circle cx="12" cy="-27" r="12"/></g><g fill="#ffc1d8"><circle cx="-7" cy="-42" r="4"/><circle cx="9" cy="-32" r="4"/></g></svg>`:`<svg width="34" height="52" viewBox="-17 -40 34 52"><path d="M0 12V-18" stroke="#3f9462" stroke-width="3"/><ellipse cx="7" cy="0" rx="8" ry="4" fill="#5fb37d"/><g fill="${c}">${[0,72,144,216,288].map(a=>`<ellipse cy="-30" rx="7" ry="10" transform="rotate(${a} 0 -22)"/>`).join('')}</g><circle cy="-22" r="6" fill="#ffe680"/></svg>`}
+function animal(){const c=S.col||'#fff6ec',eye=x=>`<ellipse class="eye" cx="${x}" cy="78" rx="6" ry="8" fill="#3d2540"/><circle cx="${x+2}" cy="75" r="2.5" fill="#fff"/>`,face=`${eye(62)}${eye(108)}<g fill="#ff9dbb" opacity=".7"><ellipse cx="48" cy="93" rx="9" ry="6"/><ellipse cx="122" cy="93" rx="9" ry="6"/></g>`;
+return `<svg viewBox="0 0 170 175"><g fill="${c}" stroke="#8a5a7d" stroke-width="3" stroke-linejoin="round">${S.pet==='🐱'?`<path d="M125 150q45 0 32-45" fill="none" stroke-width="12" stroke-linecap="round"/><ellipse cx="85" cy="135" rx="48" ry="36"/><path d="M35 65L32 18 68 40M102 40l36-22-3 47"/><ellipse cx="85" cy="80" rx="58" ry="48"/>`:`<ellipse cx="85" cy="135" rx="55" ry="36"/><circle cx="85" cy="78" r="50"/><path d="M85 29q-5-18 12-22" fill="none"/>`}<ellipse cx="62" cy="167" rx="16" ry="7"/><ellipse cx="108" cy="167" rx="16" ry="7"/></g>${face}${S.pet==='🐱'?'<path d="M80 90h10l-5 6zM72 100q7 7 13 0q6 7 13 0" fill="none" stroke="#8a5a7d" stroke-width="2.5"/>':'<ellipse cx="85" cy="97" rx="20" ry="10" fill="#ffaa3b"/><path d="M68 97q17 6 34 0" fill="none" stroke="#c97a20" stroke-width="2"/>'}</svg>`}
+function scene(){const T=L[S.lang],p=prev??period(),el=document.getElementById('sky'),night=p===3;
+const col=[['#aedcff','#ffd9e8'],['#7cccff','#e4f7ff'],['#b49be8','#ffbd9e'],['#231f52','#7565a8']][p];
+const cloud=(x,y,s,d)=>`<g class="cl" style="animation-delay:-${d}s"><g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity="${night?.25:.9}"><ellipse rx="40" ry="16"/><circle cx="-10" cy="-10" r="18"/><circle cx="15" cy="-6" r="14"/></g></g>`;
+el.style.background=`linear-gradient(${col})`;el.style.color=night?'#fff':'#4d3152';
+const done=S.tasks.filter(t=>t.done&&t.d===today());
+el.innerHTML=`<svg viewBox="0 0 400 470" preserveAspectRatio="xMidYMax slice">${night?Array.from({length:28},(_,i)=>`<circle class="tw" style="animation-delay:-${i%5*.4}s" cx="${i*137%400}" cy="${i*61%290}" r="${1+i%3*.7}" fill="#fff"/>`).join('')+'<path d="M330 150a32 32 0 1 0 30 45a26 26 0 0 1-30-45" fill="#ffeeb0"/>':`<circle cx="${[60,330,320][p]}" cy="${[230,150,285][p]}" r="34" fill="${p===2?'#ff9a76':'#ffe27a'}" stroke="#fff8" stroke-width="16"/>`}${cloud(70,190,1,0)}${cloud(325,245,.8,4)}<path d="M0 360Q90 290 210 350T400 330V470H0z" fill="${night?'#4d6b7c':'#b8e3a8'}"/><path d="M0 405Q120 355 230 400T400 385V470H0z" fill="${night?'#3b5566':'#94d193'}"/></svg>
+<div id="top"><h1>${T.g[p]}</h1><div>${esc(S.n[0])} ♡</div><div id="clock"></div><small>${new Date().toLocaleDateString(S.lang==='ar'?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long'})}</small></div>
+<div style="position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;direction:ltr;padding:0 6px">${[0,1].map(side=>`<div style="width:30%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end">${done.filter((_,i)=>i%2===side).slice(-6).map(flower).join('')}</div>`).join('')}</div>
+<button id="pet" aria-label="${esc(S.pn)}">${animal()}<span id="acc" style="top:${{'👓':'31%','🔔':'68%','🧣':'68%'}[S.acc]||'-6%'}">${S.acc}</span></button>
+<div id="mood">${esc(S.pn)} · ${T.happy} ${S.hap}% ${S.hap>70?'🥰':S.hap>40?'🙂':'😴'}<progress value="${S.hap}" max="100"></progress></div>`}
+document.addEventListener('click',e=>{if(!e.target.closest('button')||document.body.classList.contains('still'))return;for(let i=0;i<5;i++){const h=document.createElement('span');h.className='heart';h.textContent=i%2?'✦':'♥';h.style.left=e.clientX+(i-2)*14+'px';h.style.top=e.clientY-10-i%3*8+'px';document.body.append(h);setTimeout(()=>h.remove(),900)}},true);
+L.ar.mem='الذكريات';L.en.mem='Memories';
+function tr(a,e){return S.lang==='ar'?a:e}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+let sel=today(),ac,snd='',stops=[];
+function toast(m){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),3200)}
+function tone(f,t=0,len=.3,vol=.08,end=f){ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(end,s+len);g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.001,s+len);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+len)}
+function sound(k){stops.forEach(f=>f());stops=[];snd=snd===k?'':k;if(!snd)return;ac=ac||new AudioContext();ac.resume();
+if(snd==='rain'){const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;n.loop=true;f.type='lowpass';f.frequency.value=900;g.gain.value=.12;n.connect(f).connect(g).connect(ac.destination);n.start();stops.push(()=>n.stop())}
+else{const night=snd==='night',i=setInterval(()=>{for(let j=0;j<3;j++)night?tone(4200,j*.09,.05,.025):tone(2200+Math.random()*900,j*.16,.12,.05,3400)},night?900:1800);stops.push(()=>clearInterval(i))}}
+function extra(){const nav=app.querySelector('nav'),add=h=>nav.insertAdjacentHTML('beforebegin',h);
+if(page==='home'){S.ev=S.ev||[{n:tr('السنة الجديدة 🎆','New Year 🎆'),d:'2027-01-01'}];
+add(`<section style="text-align:center"><button data-x="gift" class="gift">💌</button><div>${tr('مفاجأة لك، اضغطي المغلّف','A surprise for you, tap the envelope')}</div></section>
+<section><h2>${tr('ننتظرها بشوق','Counting down')} ⏳</h2>${S.ev.map((v,i)=>{const n=Math.round((new Date(v.d)-new Date(today()))/864e5);return `<div class="row"><b style="font:2rem Lalezar;color:var(--acc)">${Math.max(n,0)}</b><span style="flex:1">${tr('يوم على','days to')} ${esc(v.n)}</span><button data-x="rm:${i}">✕</button></div>`}).join('')}<div class="row"><input id="en" placeholder="${tr('المناسبة','Occasion')}"><input id="ed" type="date"><button data-x="ev">${L[S.lang].add}</button></div></section>
+<section><h2>${tr('الأجواء','Ambience')} 🎵</h2><div class="row">${[['rain',tr('مطر 🌧️','Rain 🌧️')],['birds',tr('عصافير 🐦','Birds 🐦')],['night',tr('ليل 🌙','Night 🌙')]].map(([k,n])=>`<button class="${snd===k?'on':''}" data-x="snd:${k}">${n}</button>`).join('')}</div></section>`)}
+if(page==='mem'){const now=new Date(),ym=today().slice(0,8),first=new Date(now.getFullYear(),now.getMonth(),1).getDay(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),ok=d=>S.tasks.some(t=>t.done&&t.d===d);
+let streak=0,c=new Date();if(!ok(today()))c.setDate(c.getDate()-1);while(ok(c.toLocaleDateString('en-CA'))){streak++;c.setDate(c.getDate()-1)}
+add(`<section><h2>${now.toLocaleDateString(S.lang==='ar'?'ar-EG':'en-GB',{month:'long',year:'numeric'})}</h2><div>🔥 ${tr('الأيام المتتالية','Day streak')}: ${streak}</div><div class="cal">${'<i></i>'.repeat(first)}${Array.from({length:days},(_,i)=>{const d=ym+String(i+1).padStart(2,'0');return `<button class="${sel===d?'on':''}" data-x="day:${d}">${i+1}<br>${ok(d)?'🌹':S.mem?.[d]?'💗':'·'}</button>`}).join('')}</div></section>
+<section><h2>${tr('دفتر يوم','Diary for')} ${sel}</h2><ul>${S.tasks.filter(t=>t.d===sel&&t.done).map(t=>`<li>🌷 ${esc(t.v)}</li>`).join('')}</ul><textarea data-m="${sel}" rows="4" placeholder="${tr('وش أحلى شي صار اليوم؟','What was the loveliest part?')}">${esc(S.mem?.[sel]||'')}</textarea></section>`)}}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='pet')return toast(S.pn+': '+pick(tr(['أحبك ♡','خلينا نلعب!','أنا فخور فيك','اشربي مويه 💧'],['I love you ♡','Let’s play!','I’m proud of you','Drink some water 💧'])));
+if(!b.dataset.x)return;const[k,v]=b.dataset.x.split(':');
+if(k==='gift'){tone(660);tone(990,.15);return toast(pick(tr(['أنتِ وردة هذا العالم 🌷','اكتبي لنفسك كلمة حلوة اليوم 💌','تحدي صغير: رتبي مكتبك خمس دقائق ✨','تستاهلين استراحة وكوب شي دافي ☕'],['You are this world’s rose 🌷','Write yourself a kind word today 💌','Tiny challenge: tidy for five minutes ✨','You deserve a warm drink ☕'])))}
+if(k==='snd')sound(v);if(k==='day')sel=v;if(k==='rm')S.ev.splice(+v,1);
+if(k==='ev'){const n=document.getElementById('en').value.trim(),d=document.getElementById('ed').value;if(!n||!d)return toast(tr('اكتبي المناسبة واختاري تاريخها','Add a name and a date'));S.ev.push({n,d})}
+save();draw()});
+app.addEventListener('change',e=>{const x=e.target;if(x.dataset.m){S.mem=S.mem||{};S.mem[x.dataset.m]=x.value;save();toast(tr('انحفظت الذكرى 💗','Memory saved 💗'))}
+if(x.dataset.t&&x.checked){[523,659,784].forEach((f,i)=>tone(f,i*.12));const left=S.tasks.filter(t=>t.u===S.u&&t.d===today()&&!t.done&&t.id!=x.dataset.t).length;toast(left?tr('زرعتِ زهرة جديدة 🌷','You planted a flower 🌷'):tr('خلصتي كل مهامك! حديقتك تتلألأ ✨','All done! Your garden sparkles ✨'))}});
+document.head.insertAdjacentHTML('beforeend',`<style>.toast{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:5%;right:5%;max-width:420px;margin:auto;background:var(--card);border:3px solid var(--acc);border-radius:30px;padding:14px;text-align:center;box-shadow:0 12px 40px #0004;z-index:20;animation:pop .4s}@keyframes pop{from{transform:scale(.5);opacity:0}}.gift{font-size:4rem;border:0;background:none;box-shadow:none;animation:wig 3s infinite}@keyframes wig{85%{transform:rotate(0)}90%{transform:rotate(-12deg)}95%{transform:rotate(12deg)}}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.cal button{border-radius:14px;padding:2px 0;font-size:.85rem}textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:repeating-linear-gradient(var(--card) 0 27px,#d9669b44 27px 28px);border:0;border-radius:12px;line-height:28px;padding:0 10px}</style>`);
+var db=null,ready=false,last={},busy={},late=false;
+const KEYS=['shared','u0','u1'],SH=['n','c','pet','pn','acc','col','hap','pd','ev','mem'];
+function part(k){const o={};if(k==='shared')SH.forEach(f=>o[f]=S[f]);else{const u=+k[1];o.tasks=S.tasks.filter(t=>t.u===u);o.notes=S.notes.filter(n=>n.u===u)}return JSON.parse(JSON.stringify(o))}
+function merge(k,d){d=JSON.parse(JSON.stringify(d));const hex=x=>/^#[0-9a-f]{6}$/i.test(x);
+if(k==='shared'){SH.forEach(f=>{if(d[f]!==undefined)S[f]=d[f]});if(!['🐱','🦆'].includes(S.pet))S.pet='🐱';if(!['🎀','🎩','👓','🔔','🌹','🧣'].includes(S.acc))S.acc='🎀';if(!hex(S.col))delete S.col;S.c=S.c.map(x=>hex(x)?x:'#d9669b');S.hap=Math.min(100,+S.hap||60)}
+else{const u=+k[1];S.tasks=S.tasks.filter(t=>t.u!==u).concat((d.tasks||[]).map(t=>({...t,u,id:+t.id,v:String(t.v),time:/^[\d:]*$/.test(t.time)?t.time:''})));S.notes=S.notes.filter(n=>n.u!==u).concat((d.notes||[]).map(n=>({u,v:String(n.v),t:+n.t||0}))).sort((a,b)=>(a.t||0)-(b.t||0))}}
+async function sync(){if(!ready)return;for(const k of KEYS){const d=part(k),j=JSON.stringify(d);if(busy[k]||j===last[k])continue;busy[k]=true;
+try{await db.doc('world/'+k).set(d);last[k]=j;busy[k]=false;sync()}catch(e){busy[k]=false;toast(tr('ما قدرنا نزامن، تأكدي من صلاحية المشاركة','Could not sync, check sharing access'))}}}
+function redraw(){const a=document.activeElement;if(a&&a.matches('input:not([type=checkbox]),textarea')){late=true;return}draw()}
+app.addEventListener('focusout',()=>{if(late){late=false;setTimeout(redraw,200)}});
+(async()=>{db=window.claude&&await claude.use('db');if(!db)return;
+db.collection('world').onSnapshot(q=>{if(!ready&&q.metadata?.fromCache)return;
+q.docs.forEach(x=>{if(!KEYS.includes(x.id)||busy[x.id])return;merge(x.id,x.data());last[x.id]=JSON.stringify(part(x.id))});
+const first=!ready;ready=true;if(first)sync();redraw()},()=>{ready=false;redraw()})})();
+function tick(){const c=document.getElementById('clock');if(c)c.textContent=new Date().toLocaleTimeString(S.lang==='ar'?'ar-EG':'en-GB',{hour:'2-digit',minute:'2-digit'})}
+app.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='pet'){S.hap=Math.min(100,S.hap+3)}else{if(!b.dataset.a)return;const[a,v]=b.dataset.a.split(':');
+if(a==='go')page=v;if(a==='u')S.u=+v;if(a==='sky')prev=v===''?null:+v;if(a==='pet')S.hap=Math.min(100,S.hap+ +v);
+if(a==='del')S.tasks=S.tasks.filter(t=>t.id!=v);if(a==='lang')S.lang=v;if(a==='pt')S.pet=v;if(a==='ac')S.acc=v;
+if(a==='dark')S.dark=!S.dark;if(a==='still')S.still=!S.still;
+if(a==='cheer')cheer=L[S.lang].ch[Math.floor(Math.random()*3)]}
+save();draw()};
+app.onchange=e=>{const x=e.target;
+if(x.dataset.t){const t=S.tasks.find(t=>t.id==x.dataset.t);t.done=x.checked;if(t.done)S.hap=Math.min(100,S.hap+10)}
+else if(x.dataset.k){const[k,i]=x.dataset.k.split('.');if(i)S[k][i]=x.value;else S[k]=x.value}else return;
+save();draw()};
+app.onsubmit=e=>{e.preventDefault();const f=e.target,v=f.elements.v.value.trim();if(!v)return;
+if(f.dataset.f==='task')S.tasks.push({id:Date.now(),u:S.u,d:today(),v,time:f.elements.time.value,big:f.elements.big.checked,done:false});
+else S.notes.push({u:S.u,v,t:Date.now()});
+save();draw()};
+setInterval(tick,10000);draw();
+</script></body></html>
